@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Muhamad Kurniawan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #00f260;
+            --text: #333;
+            --light-gray: #f4f4f4;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: #fff;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+            line-height: 1.6;
+        }
+
+        /* Print Button Styles */
+        .no-print {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+        }
+
+        .btn-print {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-print:hover {
+            background-color: #047857;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 0 0 5px 0;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h2.subtitle {
+            font-size: 18px;
+            color: #666;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .contact-info div {
+            margin-bottom: 4px;
+        }
+
+        .contact-info i {
+            width: 20px;
+            color: var(--primary);
+            text-align: center;
+            margin-right: 5px;
+        }
+
+        .contact-info a {
+            color: #555;
+            text-decoration: none;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 25px;
+        }
+
+        h3.section-title {
+            font-size: 18px;
+            color: var(--primary);
+            text-transform: uppercase;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--light-gray);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        /* Projects List */
+        .project-item {
+            margin-bottom: 15px;
+        }
+
+        .project-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .project-title {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .project-link {
+            font-size: 13px;
+            color: #059669;
+            text-decoration: none;
+        }
+
+        /* Education & Certs */
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .item-title {
+            font-weight: 600;
+        }
+
+        .item-date {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Print Media Queries */
+        @media print {
+            body {
+                padding: 0;
+                max-width: 100%;
+                font-size: 12pt;
+                color: #000;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+
+            header {
+                border-bottom: 2px solid #000;
+            }
+
+            h3.section-title {
+                color: #000;
+                border-bottom: 1px solid #ccc;
+            }
+
+            .skill-tag {
+                background: #fff;
+                border: 1px solid #ccc;
+                color: #000;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="no-print">
+        <p><strong>Note:</strong> Since the original PDF was corrupted, I created this web-CV for you.</p>
+        <button onclick="window.print()" class="btn-print"><i class="fas fa-file-pdf"></i> Save as PDF</button>
+        <p style="font-size: 13px; margin-top: 10px; color: #666;">Click the button and choose "Save as PDF" in the
+            destination.</p>
+    </div>
+
+    <header>
+        <div>
+            <h1>Muhamad Kurniawan</h1>
+            <h2 class="subtitle">Frontend Developer | UI/UX Enthusiast</h2>
+        </div>
+        <div class="contact-info">
+            <div><i class="fas fa-envelope"></i> <a href="mailto:mkrnwnn@gmail.com">mkrnwnn@gmail.com</a></div>
+            <div><i class="fab fa-whatsapp"></i> 0822-5055-2396</div>
+            <div><i class="fab fa-github"></i> <a href="https://github.com/mkrnwn">github.com/mkrnwn</a></div>
+            <div><i class="fab fa-instagram"></i> <a href="https://instagram.com/_mkrnwn">instagram.com/_mkrnwn</a>
+            </div>
+        </div>
+    </header>
+
+    <section>
+        <h3 class="section-title">Profile</h3>
+        <p>Saya adalah seorang mahasiswa aktif di Universitas Sari Mulia Program Studi Teknologi Informasi (Semester 5).
+            Selama perkuliahan saya sangat aktif dan senang belajar bidang Pemrograman Web dan Desain UI/UX.
+            Saya mudah beradaptasi, senang belajar hal baru, dan siap bekerja dalam tim maupun individu.</p>
+    </section>
+
+    <section>
+        <h3 class="section-title">Education</h3>
+        <div class="item-row">
+            <div class="item-title">Universitas Sari Mulia</div>
+            <div class="item-date">Present</div>
+        </div>
+        <div>S1 Teknologi Informasi (Semester 5)</div>
+    </section>
+
+    <section>
+        <h3 class="section-title">Skills & Tools</h3>
+        <div class="skills-grid">
+            <div class="skill-tag">HTML</div>
+            <div class="skill-tag">CSS</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">PHP</div>
+            <div class="skill-tag">Java</div>
+            <div class="skill-tag">React</div>
+            <div class="skill-tag">Flutter</div>
+            <div class="skill-tag">Bootstrap</div>
+            <div class="skill-tag">Laragon</div>
+            <div class="skill-tag">Blender</div>
+            <div class="skill-tag">Gemini Pro</div>
+            <div class="skill-tag">Figma / UI Design</div>
+        </div>
+    </section>
+
+    <section>
+        <h3 class="section-title">Projects</h3>
+        <div class="project-item">
+            <div class="project-head">
+                <div class="project-title">Ujian OSCE</div>
+                <a href="https://mkrnwn.github.io/ujian_osce/" class="project-link">View Project</a>
+            </div>
+            <p>Platform simulasi ujian OSCE berbasis web untuk mahasiswa kesehatan.</p>
+        </div>
+        <div class="project-item">
+            <div class="project-head">
+                <div class="project-title">WaroengGO</div>
+            </div>
+            <p>Aplikasi mobile pemesanan makanan berbasis Android dengan tema hijau modern.</p>
+        </div>
+        <div class="project-item">
+            <div class="project-head">
+                <div class="project-title">Web COBIT 5</div>
+            </div>
+            <p>Website interaktif untuk mengukur mature level framework COBIT 5 dengan chart visual.</p>
+        </div>
+        <div class="project-item">
+            <div class="project-head">
+                <div class="project-title">Animasi Blender "Solo Traveler"</div>
+            </div>
+            <p>Proyek animasi 3D dengan rigging karakter dan environment.</p>
+        </div>
+    </section>
+
+    <section>
+        <h3 class="section-title">Certifications</h3>
+        <div class="skills-grid">
+            <div class="skill-tag">Operator Komputer Madya</div>
+            <div class="skill-tag">Pengantar Mindset Digital</div>
+            <div class="skill-tag">Korespondensi & Kearsipan</div>
+            <div class="skill-tag">Dasar AI</div>
+            <div class="skill-tag">Pemasaran Digital AI</div>
+            <div class="skill-tag">Aplikasi Chat Wirausaha</div>
+            <div class="skill-tag">Sertifikat Kompetensi Keahlian</div>
+        </div>
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,574 @@
+/* =========================== FONT & RESET =========================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700;900&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-family: 'Inter', sans-serif;
+  background-color: #050510;
+  /* Deep dark background */
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+/* =========================== VARIABEL WARNA & STYLE =========================== */
+:root {
+  --primary: #00f260;
+  /* Electric Green/Cyan */
+  --secondary: #0575e6;
+  /* Deep Blue */
+  --accent: #9d50bb;
+  /* Neon Violet */
+  --dark-bg: #050510;
+  /* Main Background */
+  --card-bg: rgba(20, 20, 35, 0.6);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --text-main: #ffffff;
+  --text-muted: #a0a0b0;
+  --glow-shadow: 0 0 20px rgba(0, 242, 96, 0.3);
+}
+
+/* =========================== SECTION UMUM =========================== */
+section {
+  padding: 100px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+section h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(to right, var(--primary), #00d2ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 auto 50px auto;
+  /* Centered with margin */
+  font-size: 3rem;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  position: relative;
+  display: block;
+  /* Ensure it takes full width for centering */
+  width: fit-content;
+  /* Shrink to fit text for gradient */
+  /* Removed left/transform hack that was causing off-center issues */
+}
+
+section p {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin: 0 auto 40px auto;
+  max-width: 700px;
+}
+
+/* =========================== HERO =========================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 120px 20px;
+  background: radial-gradient(circle at 50% 50%, #1a1a40 0%, var(--dark-bg) 70%);
+  overflow: hidden;
+}
+
+.hero::after {
+  content: none;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.2));
+}
+
+.hero .typing {
+  font-family: 'Inter', monospace;
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-top: 15px;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(0, 242, 96, 0.6);
+}
+
+.hero .btn-container {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.hero a.btn {
+  display: inline-block;
+  padding: 14px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Primary Button (Dreamy Gradient) */
+.hero a.btn-primary {
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  color: white;
+  border: none;
+  box-shadow: 0 10px 20px rgba(5, 117, 230, 0.3);
+}
+
+.hero a.btn-primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(5, 117, 230, 0.5);
+}
+
+/* Outline Button */
+.hero a.btn-outline-light {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 10px rgba(0, 242, 96, 0.1);
+}
+
+.hero a.btn-outline-light:hover {
+  background: var(--primary);
+  color: #000;
+  box-shadow: 0 0 25px rgba(0, 242, 96, 0.6);
+  transform: translateY(-5px);
+}
+
+/* =========================== ABOUT SECTION =========================== */
+.about .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+}
+
+.about-text {
+  max-width: 600px;
+  font-size: 1.1rem;
+  color: #c0c0d0;
+  text-align: left;
+  line-height: 1.8;
+}
+
+/* =========================== SKILLS & TOOLS FLOATING =========================== */
+@keyframes floatX {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(15px);
+  }
+}
+
+@keyframes floatY {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* SKILLS FIXED GRID 5x3 */
+.skills-grid-center {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  /* Force 5 columns */
+  gap: 25px;
+  margin-bottom: 50px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 768px) {
+  .skills-grid-center {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    /* Fallback for mobile */
+  }
+}
+
+/* Base style for skill cards */
+
+.skills h3.subsection-title {
+  width: 100%;
+  text-align: left;
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin: 40px 0 20px 0;
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 10px;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Base style for skill cards */
+.card-common {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 20px;
+  border: var(--glass-border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-main);
+  /* Individual animations will be applied inline via JS */
+  position: relative;
+}
+
+.card-common:hover {
+  transform: scale(1.1);
+  /* Zoom slightly on hover */
+  z-index: 10;
+  border-color: var(--primary);
+  box-shadow: 0 0 25px rgba(0, 242, 96, 0.4);
+}
+
+.card-common img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+.card-common h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+
+/* =========================== PROJECTS SECTION (HOVER CARD) =========================== */
+.projects {
+  background: transparent;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* Force 3 columns */
+  gap: 40px;
+  padding: 20px 0;
+  max-width: 1200px;
+  /* Optional constraint for better framing */
+  margin: 0 auto;
+  /* Center the grid container */
+}
+
+/* Responsive adjustment for projects */
+@media (max-width: 992px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-card {
+  position: relative;
+  height: 350px;
+  /* Fixed height for consistent look */
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: var(--glass-border);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 242, 96, 0.15);
+  border-color: var(--secondary);
+}
+
+/* Thumbnail Image (Cover) */
+.project-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.1);
+  /* Zoom image on hover */
+  filter: brightness(0.4);
+  /* Darken image */
+}
+
+/* Default state: Overlay hidden or minimal */
+/* Default state: Overlay hidden */
+.project-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  background: rgba(5, 5, 16, 0.95);
+  /* Solid dark overlay for readability */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Center content vertically */
+  align-items: center;
+  /* Center content horizontally */
+  opacity: 0;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+/* On Hover: Show Content */
+.project-card:hover .project-content {
+  opacity: 1;
+}
+
+.project-content h3 {
+  font-family: 'Outfit', sans-serif;
+  color: var(--primary);
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  transform: translateY(-10px);
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover h3 {
+  transform: translateY(0);
+}
+
+.project-content p {
+  font-size: 0.95rem;
+  color: #e0e0e0;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.project-content .btn-download {
+  padding: 10px 25px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  box-shadow: 0 5px 15px rgba(0, 242, 96, 0.3);
+  background: var(--primary);
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+  transform: translateY(10px);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.project-card:hover .btn-download {
+  transform: translateY(0);
+}
+
+.project-content .btn-download:hover {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* Popup Styles REMOVED - cleaning up old CSS */
+.project-popup {
+  display: none !important;
+}
+
+
+/* =========================== CONTACT =========================== */
+.contact {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.contact-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  width: 250px;
+  transition: transform 0.3s ease, background 0.3s ease;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+.contact-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 10px 30px rgba(0, 242, 96, 0.2);
+}
+
+.contact-card i {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+
+.contact-card a {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* =========================== LIQUID GLOW PROFILE ANIMATION =========================== */
+.about img {
+  max-width: 350px;
+  width: 100%;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  box-shadow: inset 0 0 20px rgba(0, 242, 96, 0.5),
+    0 0 30px rgba(0, 242, 96, 0.2);
+  animation: liquidBubble 8s ease-in-out infinite;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes liquidBubble {
+
+  0%,
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    box-shadow: 0 0 40px rgba(0, 242, 96, 0.3);
+  }
+
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    box-shadow: 0 0 60px rgba(148, 0, 211, 0.4);
+  }
+}
+
+/* =========================== CERTIFICATES SECTION =========================== */
+.certificate-section {
+  padding: 5rem 0;
+  text-align: center;
+  margin-bottom: 10rem;
+}
+
+.certificate-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  padding: 20px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Ensure consistent card width in flex layout (approx 1/3 minus gap) */
+.certificate-container .project-card {
+  width: 350px;
+  /* Fixed width for consistent look */
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+/* Responsive adjustment for certificates */
+@media (max-width: 768px) {
+  .certificate-container .project-card {
+    width: 100%;
+    /* Full width on mobile */
+  }
+}
+
+/* Specific image adjustment for certificates so top is visible */
+.certificate-container .project-card img {
+  object-position: top center;
+  /* Ensure header of certificate is seen */
+  object-fit: cover;
+  /* Still cover, but focused on top */
+}
+
+.certificate-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  /* Ensure pointer cursor on hover */
+  transition: transform 0.3s ease;
+  /* Ensure smooth transition */
+}
+
+.certificate-card img {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.certificate-card:hover {
+  transform: scale(1.03);
+  /* Ensure hover scale effect */
+}
+
+/* =========================== ANIMASIONS =========================== */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
